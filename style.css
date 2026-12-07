@@ -1,0 +1,437 @@
+/* 전체 폰트는 여기 한 곳에서만 바꾸세요 */
+:root {
+    --app-font: 'Malgun Gothic', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--app-font);
+}
+
+body {
+    background-color: #fff1ee;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ==========================================
+    📌 좌측 사이드바 디자인
+   ========================================== */
+aside {
+    width: 250px;
+    min-width: 250px;
+    max-width: 250px;
+    background-color: #ffffff;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 16px;
+    flex-shrink: 0;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.profile-area {
+    width: 100%;
+    height: 120px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.profile-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.site-title {
+    width: 100%;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 40px;
+    cursor: pointer;
+}
+
+.menu-list {
+    width: 100%;
+    max-width: 100%;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-list li {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.menu-list li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: #000000;
+    background-color: transparent;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.menu-list li a:hover {
+    background-color: #f9f9f9;
+    color: #000000;
+}
+
+.menu-list li a.active {
+    background-color: #f0f0f0;
+    color: #000000;
+    font-weight: 600;
+    border-left: 3px solid #888888;
+}
+
+/* 상위 메뉴 테마별 호버 및 강조 배경색 (글자색 #000000 고정) */
+.menu-list li a#menuBoss:hover,
+.menu-list li a#menuBoss.active {
+    background-color: #f0f0f0;
+    color: #000000;
+}
+
+.menu-list li a#menuBoss.active {
+    border-left: 3px solid #888888;
+}
+
+/* MVP작 상위폴더: 아이보리색(#f7f3e8), 글자 검정 고정 */
+.menu-list li a#menuMvp,
+.menu-list li a#menuMvp:hover,
+.menu-list li a#menuMvp.active {
+    color: #000000;
+}
+
+.menu-list li a#menuMvp:hover {
+    background-color: #f7f3e8;
+}
+
+.menu-list li a#menuMvp.active {
+    background-color: #f7f3e8;
+    border-left: 3px solid #d6cbb7;
+}
+
+/* 재화관리 상위폴더: 연한 세이지그린 강조색(#eef3e4), 글자 검정 고정 */
+.menu-list li a#menuFinance,
+.menu-list li a#menuFinance:hover,
+.menu-list li a#menuFinance.active {
+    color: #000000;
+}
+
+.menu-list li a#menuFinance:hover {
+    background-color: #eef3e4;
+}
+
+.menu-list li a#menuFinance.active {
+    background-color: #eef3e4;
+    border-left: 3px solid #97a872;
+}
+
+.menu-icon {
+    font-size: 13px;
+    line-height: 1;
+    color: #888;
+    flex-shrink: 0;
+}
+
+/* 메뉴 점 색상: 각 메뉴 강조색에 맞춤 */
+#menuBoss .menu-icon { color: #888888; }
+#menuMvp .menu-icon { color: #b9a77f; }
+#menuFinance .menu-icon { color: #97a872; }
+
+.sub-menu {
+    width: 100%;
+    max-width: 100%;
+    list-style: none;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+    transition: max-height 0.28s cubic-bezier(0.25, 0.8, 0.25, 1),
+                opacity 0.2s ease,
+                margin-top 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.has-sub.open .sub-menu {
+    opacity: 1;
+    margin-top: 6px;
+}
+
+.sub-menu li {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.sub-menu li a {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 14px;
+    padding: 8px 12px;
+    color: #000000;
+    background-color: transparent;
+    border-radius: 4px;
+    font-weight: normal;
+    border-left: none;
+    box-shadow: none;
+    text-shadow: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sub-menu li a:hover {
+    background-color: #f4f4f4;
+    color: #000000;
+}
+
+/* MVP작 하위폴더: 누르기 전 호버만 아이보리색(#f7f3e8), 선택 후(.sub-active) 배경 없이 글씨만 진하게 */
+.menu-list li a#menuMvp + .sub-menu li a,
+.menu-list li a#menuMvp ~ .sub-menu li a,
+#subMvpMain,
+#subMvpCalc {
+    color: #000000;
+}
+
+.menu-list li a#menuMvp + .sub-menu li a:hover,
+.menu-list li a#menuMvp ~ .sub-menu li a:hover,
+#subMvpMain:hover,
+#subMvpCalc:hover {
+    background-color: #f7f3e8;
+    color: #000000;
+}
+
+.menu-list li a#menuMvp + .sub-menu li a.sub-active,
+.menu-list li a#menuMvp ~ .sub-menu li a.sub-active,
+#subMvpMain.sub-active,
+#subMvpCalc.sub-active {
+    background-color: transparent;
+    color: #000000;
+    font-weight: 900;
+}
+
+/* 재화관리 하위폴더: 누르기 전 호버만 연한 세이지그린(#eef3e4), 선택 후(.sub-active) 배경 없이 글씨만 진하게 */
+.menu-list li a#menuFinance + .sub-menu li a,
+.menu-list li a#menuFinance ~ .sub-menu li a {
+    color: #000000;
+}
+
+.menu-list li a#menuFinance + .sub-menu li a:hover,
+.menu-list li a#menuFinance ~ .sub-menu li a:hover {
+    background-color: #eef3e4;
+    color: #000000;
+}
+
+.menu-list li a#menuFinance + .sub-menu li a.sub-active,
+.menu-list li a#menuFinance ~ .sub-menu li a.sub-active {
+    background-color: transparent;
+    color: #000000;
+    font-weight: 900;
+}
+
+.sub-menu li a.sub-active {
+    background-color: transparent;
+    font-weight: 900;
+    color: #000000;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+.sub-menu .divider {
+    width: 160px;
+    height: 1px;
+    background-color: #dddddd;
+    margin: 6px 0;
+    flex-shrink: 0;
+}
+
+.sub-menu li a.party-boss-item {
+    margin-top: 15px;
+}
+
+@media screen and (max-width: 1400px) {
+    aside { display: none; }
+}
+
+/* ==========================================
+    📌 우측 메인 영역 및 규격 (1100px + 여백)
+   ========================================== */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: auto;
+    overflow-y: auto;
+    padding: 32px;
+    transition: none;
+}
+
+main.theme-boss { background-color: #1e1e1e; color: #ffffff; }
+main.theme-home { background-color: #fff1ee; color: #333333; }
+main.theme-mvp { background-color: #f7f3e8; color: #5e5242; }
+main.theme-item { background-color: #f7df99; color: #333333; }
+main.theme-account { background-color: #f7df99; color: #333333; }
+
+.menu-content-pane {
+    display: none;
+    width: 100%;
+    max-width: 1100px;
+    font-size: 18px;
+    font-weight: bold;
+}
+.menu-content-pane.active {
+    display: block;
+}
+
+/* MVP 계산기 영역 비활성 시 확실히 숨김 / 활성 시 flex 적용 */
+#mvpCalcPane:not(.active) {
+    display: none !important;
+}
+#mvpCalcPane.active {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.custom-context-menu {
+    position: absolute;
+    display: none;
+    background-color: #2c2c2c;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    z-index: 1000;
+    overflow: hidden;
+    width: 150px;
+}
+.context-menu-item {
+    padding: 12px 15px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.context-menu-item:hover {
+    background-color: #444444;
+}
+.context-menu-item.delete-text {
+    color: #ff7272;
+    border-top: 1px solid #444444;
+}
+
+.sidebar-bottom-divider {
+    border: none;
+    border-top: 1px solid #dddddd;
+    margin: 0 0 12px 0;
+}
+
+/* 사이드바 하단 순서 고정: 🔑 API키 설정 → 구분선 → 모드 전환 링크
+   (HTML 순서와 상관없이 order 로 배치, 맨 아래로 밀기는 API키 링크의 margin-top:auto) */
+aside .menu-list { order: 0; }
+#openApiKeySetting {
+    order: 1;
+    margin-top: auto;
+    margin-bottom: 12px;
+}
+.sidebar-bottom-divider { order: 2; }
+#switchChoungMaple { order: 3; }
+
+.sidebar-bottom-link {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 6px;
+    color: #000000;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* 호버 색 = 이동할 모드의 대시보드 배경색 */
+/* 신나공 모드(링크 문구 = 초웅의 메이플) → 신나공 대시보드 배경색 */
+.sidebar-bottom-link:hover {
+    background-color: #fff1ee;
+}
+/* 초웅 모드(링크 문구 = 신나공의 메이플) → 초웅 대시보드 배경색 */
+body.mode-choung .sidebar-bottom-link:hover {
+    background-color: #eef5f9;
+}
+
+/* ==========================================
+    🍒 초웅 모드 포인트 (레이아웃은 신나공과 동일, 색 포인트만 구분)
+   ========================================== */
+
+/* ==========================================
+    🔑 API키 설정 팝업
+   ========================================== */
+.api-key-popup {
+    position: fixed;
+    z-index: 3000;
+    width: 340px;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    padding: 16px;
+    font-size: 14px;
+}
+.api-key-title { font-weight: bold; font-size: 16px; margin-bottom: 12px; }
+.api-key-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.api-key-row span { width: 96px; flex-shrink: 0; font-weight: 600; font-size: 13px; }
+.api-key-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 8px;
+    border: 1px solid #bbbbbb;
+    border-radius: 6px;
+    font-size: 13px;
+}
+.api-key-show { display: block; font-size: 12px; color: #666; margin: 4px 0 12px; cursor: pointer; }
+.api-key-btns { display: flex; gap: 8px; justify-content: flex-end; }
+.api-key-btns button {
+    padding: 7px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.api-key-save { background: #333333; color: #ffffff; }
+.api-key-cancel { background: #eeeeee; color: #222222; }

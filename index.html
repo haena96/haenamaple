@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신나공의 메이플 대시보드</title>
+    <link rel="stylesheet" href="style.css?v=20261211">
+    <script src="mode.js?v=20261211"></script>
+</head>
+<body>
+
+    <aside>
+        <div class="profile-area" onclick="switchMenu('home')">
+            <img
+                id="sidebarProfileImg"
+                src="https://github.com/haena96/Shinnagong_Dashboard/blob/main/Maple/%EC%BA%90%EB%A6%AD%ED%84%B0/shinnagong.png?raw=true"
+                data-choung-src="https://github.com/haena96/Shinnagong_Dashboard/blob/main/Maple/%EC%BA%90%EB%A6%AD%ED%84%B02/%EC%B4%88%EC%9B%85.png?raw=true"
+                alt="프로필 이미지"
+            >
+        </div>
+
+        <div class="site-title" onclick="switchMenu('home')">신나공의 메이플</div>
+
+        <ul class="menu-list">
+            <li class="has-sub open">
+                <a href="#" id="menuBoss" class="active" onclick="toggleSubMenu(event)">
+                    <span class="menu-icon">●</span> 보스 클타임
+                </a>
+                <ul class="sub-menu">
+                    <li><a href="#" id="subScania" class="sub-active" onclick="switchServer('scania'); return false;">스카니아</a></li>
+                    <li><a href="#" id="subFarming" onclick="switchServer('farming'); return false;">파밍서버</a></li>
+                    <li><a href="#" id="subPartyBoss" onclick="switchMenu('partyBoss'); return false;" class="party-boss-item">파티보스</a></li>
+                </ul>
+            </li>
+
+            <li class="has-sub">
+                <a href="#" id="menuMvp" onclick="toggleMvpSubMenu(event)">
+                    <span class="menu-icon">●</span> MVP작
+                </a>
+                <ul class="sub-menu">
+                    <li><a href="#" id="subMvpMain" onclick="switchMenu('mvpMain'); return false;">MVP메인</a></li>
+                    <li><a href="#" id="subMvpCalc" onclick="switchMenu('mvpCalc'); return false;">MVP계산기</a></li>
+                </ul>
+            </li>
+
+            <li class="has-sub">
+                <a href="#" id="menuFinance" onclick="toggleFinanceSubMenu(event)">
+                    <span class="menu-icon">●</span> 재화관리
+                </a>
+            </li>
+        </ul>
+
+        <hr class="sidebar-bottom-divider">
+        <a href="#" id="switchChoungMaple" class="sidebar-bottom-link" onclick="toggleChoungMaple(event); return false;"> 초웅의 메이플</a>
+        <a href="#" id="openApiKeySetting" class="sidebar-bottom-link" onclick="openApiKeyPopup(event); return false;">🔑 API키 설정</a>
+    </aside>
+
+    <!-- [2] 마스터 규격: 우측 메인 화면 -->
+    <main id="mainContainer" class="theme-boss">
+        
+        <!-- 🏠 홈 화면 -->
+        <div id="homePane" class="menu-content-pane"></div>
+
+        <!-- ⚔️ 보스 클타임 화면 (boss.js에서 렌더링) -->
+        <div id="bossMainContainer" class="boss-main-container active"></div>
+
+        <!-- 👥 파티보스 화면 -->
+        <div id="partyBossPane" class="menu-content-pane">
+            <div class="party-boss-header" id="partyHeaderArea">
+                <button class="party-register-btn" onclick="openPartyRegisterBox()">+ 파티보스등록칸</button>
+            </div>
+
+            <div id="partyRegisterBox" class="party-register-box" style="display:none;">
+                <div class="reg-box-title">파티보스 카드 등록</div>
+                
+                <div class="reg-field">
+                    <label>파티 이름 설정</label>
+                    <input type="text" id="regPartyName" placeholder="예: 스카니아 보스팟">
+                </div>
+
+                <div class="reg-field">
+                    <label>서버 선택</label>
+                    <select id="regServerSelect" onchange="onPartyServerChange()">
+                        <option value="scania">스카니아</option>
+                        <option value="farming">파밍서버</option>
+                    </select>
+                </div>
+
+                <div class="reg-field">
+                    <label>캐릭터 선택</label>
+                    <div id="regCharContainer" class="reg-char-grid"></div>
+                </div>
+
+                <div class="reg-field">
+                    <label>보스 선택</label>
+                    <select id="regBossSelect">
+                        <option value="">캐릭터를 먼저 선택하세요</option>
+                    </select>
+                </div>
+
+                <div class="reg-btn-area">
+                    <button class="reg-confirm-btn" onclick="savePartyCard()">등록하기</button>
+                    <button class="reg-cancel-btn" onclick="closePartyRegisterBox()">취소</button>
+                </div>
+            </div>
+
+            <!-- 📌 생성된 파티보스 카드들이 들어갈 영역 -->
+            <div id="partyCardContainer" class="party-card-list-container" style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;"></div>
+            <div class="party-card-container"></div>
+        </div>
+
+        <!-- MVP작 - MVP메인 (mvp.js에서 렌더링) -->
+        <div id="mvpPane" class="menu-content-pane"></div>
+
+        <!-- MVP작 - MVP계산기 -->
+        <div id="mvpCalcPane" class="menu-content-pane">
+            <p>MVP계산기 페이지입니다.</p>
+        </div>
+
+        <!-- 재화관리 - 가계부 -->
+        <div id="accountPane" class="menu-content-pane">
+            <p>가계부 페이지입니다.</p>
+        </div>
+
+    </main>
+
+    <!-- 스크립트 연결 -->
+    <script src="boss.js?v=20261211"></script>
+    <script src="mvp.js?v=20261211"></script>
+    <script src="mvp_calc.js?v=20261211"></script>
+    <script src="mvp_calc_third.js?v=20261211"></script>
+    <script src="Calendar.js?v=20261211"></script>
+    <script src="Checklist.js?v=20261211"></script>
+    <script src="MemoBoard.js?v=20261211"></script>
+    <script src="account.js?v=20261211"></script>
+    <script src="API.js?v=20261211"></script>
+    <script src="account_api.js?v=20261211"></script>
+    <script src="account2.js?v=20261211"></script>
+    <script src="boss2.js?v=20261211"></script>
+    <script src="script.js?v=20261211"></script>
+</body>
+</html>
